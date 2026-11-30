@@ -141,6 +141,8 @@ La pagina **Teatro** (sottotitolo "Quote e cassa teatro") mostra la **Nella cass
 
 La griglia mostra gli ultimi due semestri. Per vedere i semestri più vecchi, usa **Mostra semestri precedenti**.
 
+Se un gassista ha pagato più di quanto deve, la colonna del semestre successivo (intestazione **anticipi**) mostra l'importo in anticipo, per esempio **+15 €**. La colonna compare solo quando almeno un gassista ha un anticipo.
+
 ### Cambiare quanto deve un gassista
 
 1. Premi la casella del gassista e del semestre.

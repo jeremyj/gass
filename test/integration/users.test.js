@@ -111,6 +111,21 @@ describe('PUT /api/users/:id', () => {
     expect(res.status).toBe(400);
   });
 
+  it('logs nothing when the values are unchanged', async () => {
+    const userId = createUser(db, { username: 'mario', displayName: 'Mario' });
+
+    const res = await adminAgent.put(`/api/users/${userId}`).send({ displayName: 'Mario', stato: 'attivo' });
+    expect(res.status).toBe(200);
+    expect(db.prepare("SELECT COUNT(*) n FROM activity_logs WHERE event_type = 'user_edited'").get().n).toBe(0);
+  });
+
+  it('logs only the fields that changed', async () => {
+    const userId = createUser(db, { username: 'mario', displayName: 'Mario' });
+
+    await adminAgent.put(`/api/users/${userId}`).send({ displayName: 'Mario', stato: 'sospeso' });
+    expect(db.prepare("SELECT details FROM activity_logs WHERE event_type = 'user_edited'").get().details).toBe('stato: attivo → sospeso');
+  });
+
   it('returns 404 for non-existent user', async () => {
     const res = await adminAgent.put('/api/users/99999').send({ displayName: 'Ghost' });
     expect(res.status).toBe(404);

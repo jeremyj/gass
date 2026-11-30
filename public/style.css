@@ -473,6 +473,7 @@ b.th { color: var(--teatro); }
 .teatro-grid .g { display: inline-flex; min-width: 44px; justify-content: center; border: 0; border-radius: 6px; padding: 3px 8px; font: inherit; font-weight: 800; cursor: pointer; background: transparent; }
 .teatro-grid .g.p { color: #2d6a2d; }
 .teatro-grid .g.n { color: var(--debito); }
+.teatro-grid .g.a { color: var(--credito); cursor: default; }
 .teatro-grid .g.x { background: transparent; color: #a8afa9; }
 .teatro-grid .nota-in { width: 100%; min-width: 220px; padding: 4px 8px; font-size: 16px; border: 1px solid var(--riga); border-radius: 6px; }
 .teatro-grid tfoot td { border-top: 2px solid var(--riga); }

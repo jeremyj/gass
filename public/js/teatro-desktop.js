@@ -15,6 +15,18 @@ function cellHtml(p, s) {
   return `<td class="c"><button type="button" class="g ${paid ? 'p' : 'n'}" ${click} title="${formatNumber(r.pagato)}/${formatEuro(r.dovuto)}">${paid ? '✓' : '✗'}</button></td>`;
 }
 
+// The semester after the last one: where what someone paid beyond every owed semester goes
+function semestreDopo(sem) {
+  const [y, h] = sem.split('-').map(Number);
+  return h === 1 ? `${y}-2` : `${y + 1}-1`;
+}
+const semLabel = sem => `${sem.split('-')[1]}° sem. ${sem.split('-')[0]}`;
+
+function anticipoHtml(p, label) {
+  if (!(p.anticipo > 0)) return '<td class="c"></td>';
+  return `<td class="c"><span class="g a" title="pagato in anticipo per il ${label}">+${formatEuro(p.anticipo)}</span></td>`;
+}
+
 // Same order as Saldi: attivi and "no turni" (sospeso), then disattivati, each alphabetical
 const STATO_ORDER = { attivo: 0, sospeso: 0, disattivato: 1 };
 
@@ -26,12 +38,16 @@ function renderGrid() {
   document.getElementById('show-old-wrap').classList.toggle('initially-hidden', dati.semestri.length <= RECENT_SEMESTRI);
   const semestri = showOld ? dati.semestri : dati.semestri.slice(-RECENT_SEMESTRI);
   const persone = [...dati.persone].sort((a, b) => STATO_ORDER[a.stato] - STATO_ORDER[b.stato] || a.nome.localeCompare(b.nome, 'it'));
+  // Advances column only when someone has paid ahead
+  const ultimo = dati.semestri[dati.semestri.length - 1];
+  const prossimo = ultimo && persone.some(p => p.anticipo > 0) ? semLabel(semestreDopo(ultimo.semestre)) : null;
   document.getElementById('teatro-head').innerHTML = `<tr><th class="left">Gassista</th>${semestri.map(s =>
-    `<th class="c"><button type="button" class="link-btn" onclick="editQuota('${s.semestre}')" title="Cambia la quota">${escapeHtml(s.label)}<br><small>${formatEuro(s.quota)}</small></button></th>`).join('')}<th class="left">Note</th></tr>`;
+    `<th class="c"><button type="button" class="link-btn" onclick="editQuota('${s.semestre}')" title="Cambia la quota">${escapeHtml(s.label)}<br><small>${formatEuro(s.quota)}</small></button></th>`).join('')}${prossimo ? `<th class="c">${escapeHtml(prossimo)}<br><small>anticipi</small></th>` : ''}<th class="left">Note</th></tr>`;
   document.getElementById('teatro-body').innerHTML = persone.map(p => `
     <tr class="${p.stato === 'disattivato' ? 'off' : ''}">
       <td class="nm">${escapeHtml(p.nome)}${statoBadge(p.stato)}</td>
       ${semestri.map(s => cellHtml(p, s)).join('')}
+      ${prossimo ? anticipoHtml(p, prossimo) : ''}
       <td><input type="text" class="nota-in" value="${escapeHtml(p.nota || '')}" placeholder="nota" onchange="saveNota(${p.id}, this.value)"></td>
     </tr>`).join('');
   const tot = s => persone.reduce((acc, p) => acc + (cellOf(p, s.semestre)?.pagato || 0), 0);

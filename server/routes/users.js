@@ -67,7 +67,7 @@ router.put('/:id', async (req, res) => {
     const params = [];
     const changes = [];
 
-    if (name) {
+    if (name && name !== user.display_name) {
       updates.push('display_name = ?');
       params.push(name);
       changes.push(`display_name: "${user.display_name}" → "${name}"`);
@@ -84,11 +84,16 @@ router.put('/:id', async (req, res) => {
       changes.push(`stato: ${user.stato} → ${stato}`);
     }
 
-    if (updates.length === 0 && !statoChanged) {
+    if (!name && !hasPassword && !stato) {
       return res.status(400).json({
         success: false,
         error: 'Nessun campo da aggiornare'
       });
+    }
+
+    // Same values as stored (the modal always sends name and stato): nothing to write or log
+    if (updates.length === 0 && !statoChanged) {
+      return res.json({ success: true, message: 'Nessuna modifica' });
     }
 
     db.transaction(() => {
