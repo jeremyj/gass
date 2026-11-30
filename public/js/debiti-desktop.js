@@ -236,6 +236,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('show-inactive-wrap').classList.remove('initially-hidden');
   }
 
+  document.querySelectorAll('input[name="edit-user-stato"]').forEach(r => r.addEventListener('change', onEditUserStatoChange));
   loadParticipants();
 });
 
@@ -243,6 +244,15 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 let editingUserId = null;
 let editingUserStato = null;
+let editingUserTeatro = 0;
+
+// Leaving attivo means no quota teatro; coming back means the full one (the field stays editable)
+function onEditUserStatoChange(e) {
+  const field = document.getElementById('edit-user-teatro');
+  if (e.target.value !== 'attivo') field.value = '0';
+  else if (parseAmount(field.value) === 0) field.value = formatNumber(teatroCorrente.quota);
+  field.dispatchEvent(new Event('input', { bubbles: true }));
+}
 
 async function showEditUserModal(id) {
   editingUserId = id;
@@ -262,6 +272,10 @@ async function showEditUserModal(id) {
     document.getElementById('edit-user-error').style.display = 'none';
     editingUserStato = user.stato;
     document.querySelector(`input[name="edit-user-stato"][value="${user.stato}"]`).checked = true;
+    editingUserTeatro = participants.find(p => p.id === id)?.teatro_dovuto || 0;
+    document.getElementById('edit-user-teatro-label').textContent = `Quota teatro ${teatroCorrente.label}`;
+    document.getElementById('edit-user-teatro-hint').textContent = `quota piena ${formatEuro(teatroCorrente.quota)}; 0 = non la paga`;
+    document.getElementById('edit-user-teatro').value = formatNumber(editingUserTeatro);
 
     // Draft of name and saldo (the password is never stored)
     document.getElementById('edit-user-modal').dataset.bozza = `utente:${id}`;
@@ -331,7 +345,17 @@ async function submitEditUser() {
   const nuovoSaldo = parseAmount(saldoField.replace('−', '-'));
   const saldoCambiato = roundToCents(nuovoSaldo) !== roundToCents(participants.find(p => p.id === editingUserId)?.saldo || 0);
 
+  const teatroField = document.getElementById('edit-user-teatro').value.trim();
+  if (!/^\d+([.,]\d{1,2})?$/.test(teatroField)) {
+    errorDiv.textContent = 'Quota teatro non valida: scrivi un importo (0 se non la paga)';
+    errorDiv.style.display = 'block';
+    return;
+  }
+  const quotaTeatro = roundToCents(parseAmount(teatroField));
+
   const stato = document.querySelector('input[name="edit-user-stato"]:checked').value;
+  // Sent after the stato change, which may already have moved the current semester's quota
+  const teatroCambiato = quotaTeatro !== roundToCents(editingUserTeatro) || stato !== editingUserStato;
   if (stato !== editingUserStato && stato !== 'attivo') {
     const username = document.getElementById('edit-user-username').textContent;
     const saldo = saldoLabel(participants.find(p => p.id === editingUserId)?.saldo || 0);
@@ -356,6 +380,11 @@ async function submitEditUser() {
   try {
     await API.put(`/api/users/${editingUserId}`, data);
     if (saldoCambiato) await API.put(`/api/participants/${editingUserId}`, { saldo: nuovoSaldo });
+    if (teatroCambiato) {
+      // Not attivo and 0: no row, as the stato change does on its own (no row = not in the GASS that semester)
+      const dovuto = stato !== 'attivo' && quotaTeatro === 0 ? null : quotaTeatro;
+      await API.put('/api/teatro/dovuti', { userId: editingUserId, semestre: teatroCorrente.semestre, dovuto });
+    }
     closeEditUserModal();
     showStatus('Utente aggiornato', 'success');
     loadParticipants();

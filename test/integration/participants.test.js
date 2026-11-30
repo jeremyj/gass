@@ -41,6 +41,14 @@ describe('GET /api/participants', () => {
     expect(mario.saldo).toBe(50);
   });
 
+  it('returns the current semester and its full quota', async () => {
+    const { semestreOf, semestreLabel } = require('../../server/services/teatro-calc');
+    const sem = semestreOf(toLocalDateString());
+    const res = await adminAgent.get('/api/participants');
+    const { quota } = db.prepare('SELECT quota FROM teatro_semestri WHERE semestre = ?').get(sem);
+    expect(res.body.teatro_corrente).toEqual({ semestre: sem, label: semestreLabel(sem), quota });
+  });
+
   it('includes sospesi and disattivati with their stato', async () => {
     const s = createUser(db, { username: 'sosp', stato: 'sospeso' });
     const d = createUser(db, { username: 'dis', stato: 'disattivato' });

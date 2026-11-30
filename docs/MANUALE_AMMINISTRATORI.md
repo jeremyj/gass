@@ -79,10 +79,12 @@ Per l'accesso con Authentik, lo username in Authentik deve essere uguale allo us
 
 1. Apri **Saldi** sul computer.
 2. Premi **Modifica utente** sulla riga del gassista.
-3. Cambia il nome, la password, il **Saldo** o lo **Stato**.
+3. Cambia il nome, la password, il **Saldo**, lo **Stato** o la **Quota teatro**.
 4. Premi **Salva**.
 
 Non puoi cambiare lo username.
+
+**Quota teatro** è la quota del semestre in corso per quel gassista. Per una quota ridotta, scrivi l'importo (per esempio 5 per un gassista entrato a novembre). Scrivi 0 se non la paga. Quando scegli **No turni** o **Disattivato**, il campo diventa 0. Quando scegli **Attivo**, il campo torna alla quota piena. Puoi cambiare il valore prima di premere **Salva**.
 
 **Nuova password** cambia la password di GASS. Non cambia la password di Authentik.
 
@@ -98,7 +100,7 @@ Video: [Stato degli utenti, 0:28](https://gass.x86.it/admin-video#stato).
 
 - Quando un gassista non è più attivo, i suoi turni futuri diventano **da coprire**.
 - Quando un gassista torna attivo, l'attesa per il suo prossimo turno comincia da quel giorno.
-- Nel semestre in corso, la quota teatro segue lo stato. Una quota già pagata o cambiata a mano non cambia.
+- Nel semestre in corso, la quota teatro segue lo stato. Da **Modifica utente**, GASS salva la quota scritta nel campo **Quota teatro**.
 
 Usa **Disattivato** per un gassista che lascia il GASS. Le sue consegne passate restano.
 

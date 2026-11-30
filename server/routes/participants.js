@@ -43,7 +43,10 @@ router.get('/', (req, res) => {
     }));
 
     console.log(`[PARTICIPANTS] ${timestamp} - Retrieved ${participants.length} participants`);
-    res.json({ success: true, participants });
+    // Current semester and its full quota, for the quota field of Modifica utente
+    const sem = semestreOf(oggi);
+    const quota = db.prepare('SELECT quota FROM teatro_semestri WHERE semestre = ?').get(sem).quota;
+    res.json({ success: true, participants, teatro_corrente: { semestre: sem, label: semestreLabel(sem), quota } });
   } catch (error) {
     console.error(`[PARTICIPANTS] ${timestamp} - Error fetching participants:`, error);
     res.status(500).json({ success: false, error: 'Errore durante il recupero dei partecipanti' });

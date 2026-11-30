@@ -6,10 +6,14 @@
 
 // ===== DATA LOADING =====
 
+// Current semester { semestre, label, quota } (GET /api/participants)
+let teatroCorrente = null;
+
 async function loadParticipants() {
   try {
     const result = await API.get('/api/participants');
     participants = result.participants;
+    teatroCorrente = result.teatro_corrente;
     renderParticipants();
     renderSaldiTotals();
   } catch (error) {
