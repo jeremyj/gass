@@ -1,6 +1,6 @@
 {
   "name": "gas-pagamenti",
-  "version": "2.31.8",
+  "version": "2.31.9",
   "description": "GAS Payment Management System",
   "main": "server.js",
   "scripts": {
