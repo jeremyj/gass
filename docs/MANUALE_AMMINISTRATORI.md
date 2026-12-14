@@ -88,6 +88,12 @@ Non puoi cambiare lo username.
 
 **Nuova password** cambia la password di GASS. Non cambia la password di Authentik.
 
+### Password dimenticata
+
+Un gassista che entra con Authentik e non ricorda la password preme **Password dimenticata?** nella pagina di accesso di GASS. Authentik invia il link per una password nuova all'email del suo utente in Authentik.
+
+Il link arriva solo se l'email in Authentik è giusta. Se l'email non arriva, controlla l'email del gassista in Authentik (https://auth.x86.it, **Directory** → **Utenti**) e correggila. Un utente condiviso (per esempio una coppia) ha una sola email.
+
 ### Stato del gassista
 
 Video: [Stato degli utenti, 0:28](https://gass.x86.it/admin-video#stato).
@@ -114,7 +120,7 @@ Puoi eliminare solo un gassista senza spese, senza rettifiche e senza quote teat
 
 ## Turni
 
-Video: [Turni: cambiare i nomi, 0:18](https://gass.x86.it/admin-video#turni), [Spostare una consegna (Modifica giorno), 0:15](https://gass.x86.it/admin-video#giorno), [Note sui turni, 0:09](https://gass.x86.it/admin-video#note), [Pause, 0:26](https://gass.x86.it/admin-video#pause).
+Video: [Turni: cambiare i nomi, 0:18](https://gass.x86.it/admin-video#turni), [Spostare una consegna (Modifica giorno), 0:15](https://gass.x86.it/admin-video#giorno), [Note sui turni, 0:09](https://gass.x86.it/admin-video#note), [Pause, 0:21](https://gass.x86.it/admin-video#pause).
 
 Sul computer, nella pagina **Turni**:
 
@@ -173,7 +179,7 @@ Per cancellare un pagamento sbagliato, premi **×** sulla riga del pagamento.
 
 ## Altobelli
 
-Video: [Foglio Altobelli, 0:52](https://gass.x86.it/admin-video#altobelli).
+Video: [Foglio Altobelli, 0:53](https://gass.x86.it/admin-video#altobelli).
 
 La pagina **Altobelli** compara il foglio di Altobelli con i conti produttore in GASS. La pagina è **sperimentale**: controlla sempre il risultato sul foglio.
 

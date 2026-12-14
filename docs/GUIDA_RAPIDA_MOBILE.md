@@ -9,7 +9,7 @@ Apri il browser e vai su **https://gass.x86.it**. Clicca **Accedi** e inserisci 
 
 Video del primo accesso (con i turni): **https://gass.x86.it/comefunziona**.
 
-Per cambiare la password in seguito vai su **https://auth.x86.it**, nelle impostazioni del tuo utente.
+Per cambiare la password in seguito vai su **https://auth.x86.it**, nelle impostazioni del tuo utente. Se l'hai dimenticata, clicca **Password dimenticata?** sotto **Accedi**: arriva un link via email.
 
 ![](screenshots/01-login.png){ width=50% }
 

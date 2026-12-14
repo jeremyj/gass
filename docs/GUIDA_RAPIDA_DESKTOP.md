@@ -9,7 +9,7 @@ Apri il browser e vai su **https://gass.x86.it**. Clicca **Accedi** e inserisci 
 
 Video del primo accesso (con i turni): **https://gass.x86.it/comefunziona**.
 
-Per cambiare la password in seguito vai su **https://auth.x86.it**, nelle impostazioni del tuo utente.
+Per cambiare la password in seguito vai su **https://auth.x86.it**, nelle impostazioni del tuo utente. Se l'hai dimenticata, clicca **Password dimenticata?** sotto **Accedi**: arriva un link via email.
 
 ![](screenshots/01-login.png){ width=50% }
 
@@ -45,7 +45,7 @@ La tabella ha le colonne Gassista, Conto produttore, Importo saldato, Lascia cre
 
 > Se il gassista ha un debito o credito pregressi, il sistema li compensa automaticamente — controlla il riepilogo prima di salvare.
 
-![Consegna del 17/11 con i movimenti della giornata](screenshots/02-consegna.png){ width=100% }
+![Consegna dell'1/12 con i movimenti della giornata](screenshots/02-consegna.png){ width=100% }
 
 ## Chiudere la Consegna
 

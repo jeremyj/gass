@@ -64,7 +64,7 @@ Sul telefono, in alto ci sono lo stato della consegna e i pulsanti **Elimina con
 
 ### Registrare la spesa di un gassista
 
-Video: [Registrare un pagamento, 0:32](https://gass.x86.it/comefunziona#pagamento).
+Video: [Registrare un pagamento, 0:34](https://gass.x86.it/comefunziona#pagamento).
 
 1. Premi **+ Aggiungi gassista**.
 2. Scegli il gassista.
@@ -239,7 +239,7 @@ Per vedere gli ultimi 3 mesi, premi **Mostra turni passati**.
 
 ### Cambiare un turno (telefono)
 
-Video: [Scambiare un turno, 0:33](https://gass.x86.it/comefunziona#scambio).
+Video: [Scambiare un turno, 0:32](https://gass.x86.it/comefunziona#scambio).
 
 1. Premi la riga della consegna (o **Modifica** a destra).
 2. Scegli i nomi in **Turnista 1** e **Turnista 2**. Se sostituisci o togli un nome, conferma (**Sostituisci** o **Togli il nome**).
