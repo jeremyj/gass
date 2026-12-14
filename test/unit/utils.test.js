@@ -16,7 +16,7 @@ vm.createContext(sandbox);
 vm.runInContext(code, sandbox);
 
 const { escapeHtml, formatDateItalian, parseAmount, roundToCents, formatNumber, toLocalDateString,
-        debitoPagato, debitoNuovo, formatEuro, formatSigned, weekdayShort, monthName,
+        debitoPagato, formatEuro, formatSigned, weekdayShort, monthName,
         formatEffettoCassa, segnoDigitato } = sandbox;
 
 describe('toLocalDateString', () => {
@@ -153,23 +153,20 @@ describe('formatEuro / formatSigned', () => {
   });
 });
 
-describe('debitoPagato / debitoNuovo', () => {
-  it('partial payoff: shows what was paid, and no new debt', () => {
+describe('debitoPagato', () => {
+  it('partial payoff: shows what was paid', () => {
     const m = { debito_saldato: 26.73, debito_lasciato: 8.99 };
     expect(debitoPagato(m)).toBe(17.74);
-    expect(debitoNuovo(m)).toBe(0);
   });
 
   it('full payoff', () => {
     const m = { debito_saldato: 26.73, debito_lasciato: 0 };
     expect(debitoPagato(m)).toBe(26.73);
-    expect(debitoNuovo(m)).toBe(0);
   });
 
   it('new debt without payoff', () => {
     const m = { debito_saldato: 0, debito_lasciato: 12 };
     expect(debitoPagato(m)).toBe(0);
-    expect(debitoNuovo(m)).toBe(12);
   });
 });
 

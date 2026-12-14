@@ -176,8 +176,8 @@ function renderTransactionsTable() {
         <td class="left">${formatDateItalian(t.data)}</td>
         ${num(t.conto_produttore)}
         ${num(t.importo_saldato)}
-        ${num(t.credito_lasciato, 'cr')}
-        ${num(debitoNuovo(t), 'db')}
+        ${num(lasciaCredito(t), 'cr')}
+        ${num(lasciaDebito(t), 'db')}
         ${num(t.usa_credito)}
         ${num(debitoPagato(t))}
         ${teatroCell(t)}

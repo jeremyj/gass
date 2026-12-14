@@ -122,8 +122,8 @@ function getEventDetails(event) {
     const parts = [];
     if (event.conto_produttore) parts.push(`conto ${formatEuro(event.conto_produttore)}`);
     if (event.importo_saldato) parts.push(`saldato ${formatEuro(event.importo_saldato)}`);
-    if (event.credito_lasciato) parts.push(`lascia credito ${formatEuro(event.credito_lasciato)}`);
-    if (debitoNuovo(event)) parts.push(`lascia debito ${formatEuro(debitoNuovo(event))}`);
+    if (lasciaCredito(event)) parts.push(`lascia credito ${formatEuro(lasciaCredito(event))}`);
+    if (lasciaDebito(event)) parts.push(`lascia debito ${formatEuro(lasciaDebito(event))}`);
     if (event.usa_credito) parts.push(`usa credito ${formatEuro(event.usa_credito)}`);
     if (debitoPagato(event)) parts.push(`salda debito ${formatEuro(debitoPagato(event))}`);
     return parts.join(', ') || (event.details || '-');

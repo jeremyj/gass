@@ -30,7 +30,7 @@ function reportBody(db, consegnaId, baseUrl) {
     WHERE t.data = ?
   `).get(c.data);
 
-  // debito_saldato holds the whole prior debt, debito_lasciato the remainder (see debitoPagato/debitoNuovo)
+  // debito_saldato holds the whole prior debt, debito_lasciato the remainder (see debitoPagato in utils.js)
   const sections = [
     ['Debiti saldati', movimenti.filter(m => m.debito_saldato > 0).map(m => {
       const resta = m.debito_lasciato > 0 ? ` (resta debito ${num(m.debito_lasciato)})` : '';

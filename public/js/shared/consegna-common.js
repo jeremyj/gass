@@ -318,11 +318,11 @@ function openMovimento(id) {
   document.getElementById('selected-participants')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-// The day's movimenti, shown as a list (mobile) or table (desktop): the outcome of one movimento
+// The day's movimenti on the phone: what today's conto leaves, as in the card's "Oggi" row
 function esitoMovimento(m) {
-  if (m.credito_lasciato > 0) return { cls: 'cr', amount: formatSigned(m.credito_lasciato), word: 'credito' };
-  if (m.debito_lasciato > 0) return { cls: 'db', amount: formatSigned(-m.debito_lasciato), word: 'debito' };
-  return { cls: '', amount: '', word: 'in pari' }; // nothing left over today; the saldo may still hold older credit/debt
+  if (lasciaCredito(m) > 0) return { cls: 'cr', amount: formatSigned(lasciaCredito(m)), word: 'lascia credito' };
+  if (lasciaDebito(m) > 0) return { cls: 'db', amount: formatSigned(-lasciaDebito(m)), word: 'lascia debito' };
+  return { cls: '', amount: '', word: 'salda tutto' };
 }
 
 // ===== BOZZE (bozze.js): the open card and the note/rows survive a page reload =====

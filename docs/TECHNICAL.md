@@ -398,7 +398,7 @@ Each movement tracks:
 - `debito_lasciato`: New debt to carry forward (system-calculated, always disabled)
 - `credito_lasciato`: New credit to carry forward (system-calculated, always disabled)
 - `salda_debito_totale`: set when the whole prior debt is paid off (client derives it from the auto-compensation, no checkbox since 2.9.0)
-- `debito_saldato`: Partial debt settlement amount (system-managed, always disabled, always visible). On a partial payoff it stores the **whole prior debt** and `debito_lasciato` the part still owed, so the ledger replay (`min(0, saldo + debito_saldato) - debito_lasciato`) is right. The UI never shows the raw pair: `debitoPagato(m)` / `debitoNuovo(m)` in `utils.js` split it into amount paid and genuinely new debt
+- `debito_saldato`: Partial debt settlement amount (system-managed, always disabled, always visible). On a partial payoff it stores the **whole prior debt** and `debito_lasciato` the part still owed, so the ledger replay (`min(0, saldo + debito_saldato) - debito_lasciato`) is right. The UI never shows the raw pair: `debitoPagato(m)` in `utils.js` gives the amount paid, and "lascia credito / lascia debito" everywhere is `lasciaCredito(m)` / `lasciaDebito(m)` = today's effect, `importo_saldato − conto_produttore`
 
 **Auto-Calculation**: The `credito_lasciato` and `debito_lasciato` fields are calculated values based on the formula:
 ```

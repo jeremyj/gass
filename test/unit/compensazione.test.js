@@ -74,6 +74,26 @@ describe('auto-compensation in the participant card', () => {
   });
 });
 
+describe('lascia credito / lascia debito of a saved movimento', () => {
+  const sb = { document: { getElementById: () => null, addEventListener() {}, querySelectorAll: () => [] }, window: {}, console };
+  vm.createContext(sb);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '../../public/js/shared/utils.js'), 'utf8'), sb);
+
+  it('is today\'s effect even when an old debt is partly paid (stored debito_lasciato = remaining total)', () => {
+    const m = { conto_produttore: 30, importo_saldato: 50, debito_saldato: 46.4, debito_lasciato: 26.4, credito_lasciato: 0 };
+    expect([sb.lasciaCredito(m), sb.lasciaDebito(m)]).toEqual([20, 0]);
+  });
+
+  it('counts the whole shortfall even when credit covers part of it', () => {
+    const m = { conto_produttore: 20, importo_saldato: 10, usa_credito: 2.95, debito_lasciato: 7.05 };
+    expect([sb.lasciaCredito(m), sb.lasciaDebito(m)]).toEqual([0, 10]);
+  });
+
+  it('is zero both ways on an exact payment', () => {
+    expect([sb.lasciaCredito({ conto_produttore: 20.1, importo_saldato: 20.1 }), sb.lasciaDebito({ conto_produttore: 20.1, importo_saldato: 20.1 })]).toEqual([0, 0]);
+  });
+});
+
 describe('ricevuta of the participant card', () => {
   const ricevuta = loadRicevuta();
 

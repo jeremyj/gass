@@ -132,8 +132,14 @@ function debitoPagato(m) {
   return m.debito_saldato > 0 ? roundToCents(m.debito_saldato - (m.debito_lasciato || 0)) : 0;
 }
 
-function debitoNuovo(m) {
-  return m.debito_saldato > 0 ? 0 : (m.debito_lasciato || 0);
+// "Lascia credito / lascia debito" is always today's effect, importo − conto (as on the
+// participant card), never the stored credito_lasciato/debito_lasciato
+function lasciaCredito(m) {
+  return Math.max(0, roundToCents((m.importo_saldato || 0) - (m.conto_produttore || 0)));
+}
+
+function lasciaDebito(m) {
+  return Math.max(0, roundToCents((m.conto_produttore || 0) - (m.importo_saldato || 0)));
 }
 
 // In-page replacement for confirm(): resolves true/false.

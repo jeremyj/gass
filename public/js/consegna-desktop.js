@@ -119,8 +119,8 @@ function renderMovimentiGiorno() {
         <td class="nm">${escapeHtml(m.nome)}${scontriniBadge(m.partecipante_id)}</td>
         ${cell(m.conto_produttore)}
         ${cell(m.importo_saldato)}
-        ${m.credito_lasciato ? `<td class="cr">+${formatNumber(m.credito_lasciato)}</td>` : '<td class="mute">–</td>'}
-        ${debitoNuovo(m) ? `<td class="db">−${formatNumber(debitoNuovo(m))}</td>` : '<td class="mute">–</td>'}
+        ${lasciaCredito(m) ? `<td class="cr">+${formatNumber(lasciaCredito(m))}</td>` : '<td class="mute">–</td>'}
+        ${lasciaDebito(m) ? `<td class="db">−${formatNumber(lasciaDebito(m))}</td>` : '<td class="mute">–</td>'}
         ${cell(m.usa_credito)}
         ${cell(debitoPagato(m))}
         ${cell(m.teatro)}
@@ -162,8 +162,8 @@ function renderMovimentiGiorno() {
           <td>Totale</td>
           ${cell(sum(m => m.conto_produttore))}
           ${cell(sum(m => m.importo_saldato))}
-          ${cell(sum(m => m.credito_lasciato))}
-          ${cell(sum(debitoNuovo))}
+          ${cell(sum(lasciaCredito))}
+          ${cell(sum(lasciaDebito))}
           ${cell(sum(m => m.usa_credito))}
           ${cell(sum(debitoPagato))}
           ${cell(roundToCents(sum(m => m.teatro) + teatroExtra.reduce((acc, t) => acc + t.importo, 0)))}

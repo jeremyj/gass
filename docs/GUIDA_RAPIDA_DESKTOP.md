@@ -41,7 +41,7 @@ Sotto, il riquadro **Quaderno** (foto della pagina dei conti scritti a mano), le
 4. Sotto i campi, il riquadro mostra **Prima di oggi**, **Oggi** (*lascia credito*, *lascia debito* o *salda tutto*: l'effetto del conto di oggi) e **Dopo oggi** (credito o debito che gli resta)
 5. Clicca **Salva movimento**
 
-La tabella ha le colonne Gassista, Conto produttore, Importo saldato, Lascia credito, Lascia debito, Usa credito, Salda debito, Quota teatro, Note e la riga **Totale**; gli zeri sono mostrati come "–".
+La tabella ha le colonne Gassista, Conto produttore, Importo saldato, Lascia credito, Lascia debito, Usa credito, Salda debito, Quota teatro, Note e la riga **Totale**; gli zeri sono mostrati come "–". *Lascia credito* e *Lascia debito* sono l'effetto del conto di oggi (importo saldato meno conto), come la riga *Oggi* della scheda.
 
 > Se il gassista ha un debito o credito pregressi, il sistema li compensa automaticamente — controlla il riepilogo prima di salvare.
 
