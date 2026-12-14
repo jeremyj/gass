@@ -10,9 +10,14 @@ const errorMessage = document.getElementById('error-message');
 // Show OIDC button if enabled, hide local form behind a link
 fetch('/api/auth/config')
   .then(r => r.json())
-  .then(({ oidcEnabled }) => {
+  .then(({ oidcEnabled, recoveryUrl }) => {
     if (!oidcEnabled) return;
     document.getElementById('oidc-section').style.display = 'block';
+    if (recoveryUrl) {
+      const recupero = document.getElementById('recupero-password');
+      recupero.querySelector('a').href = recoveryUrl;
+      recupero.classList.remove('initially-hidden');
+    }
     loginForm.style.display = 'none';
     document.getElementById('show-local-login').addEventListener('click', (e) => {
       e.preventDefault();

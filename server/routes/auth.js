@@ -137,9 +137,12 @@ router.post('/logout', (req, res) => {
  * GET /api/auth/config
  * Return auth configuration visible to the frontend (no secrets)
  */
+// Password recovery is Authentik's brand recovery flow (email link), on the issuer's host
 router.get('/config', (req, res) => {
+  const issuer = process.env.OIDC_ISSUER;
   res.json({
-    oidcEnabled: !!process.env.OIDC_ISSUER
+    oidcEnabled: !!issuer,
+    recoveryUrl: issuer ? new URL('/if/flow/default-recovery-flow/', issuer).href : null
   });
 });
 

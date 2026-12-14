@@ -32,6 +32,8 @@ Video: [Primo accesso e nuova password, 0:53](https://gass.x86.it/comefunziona#p
 
 Per cambiare la password, vai su https://auth.x86.it, nelle impostazioni del tuo utente.
 
+Se non ricordi la password, premi **Password dimenticata?** sotto **Accedi**. Scrivi il nome utente o l'email. Authentik invia un link per una password nuova all'email del tuo utente. Se l'email non arriva, chiama un amministratore: la tua email in Authentik può essere sbagliata.
+
 GASS funziona su telefono e su computer. Sul telefono le pagine sono nella barra in basso. Sul computer le pagine sono nel menu in alto.
 
 | Pagina | Funzione |
@@ -269,7 +271,7 @@ Non puoi cambiare i turni passati.
 
 | Problema | Azione |
 |---|---|
-| Non puoi accedere. | Controlla nome utente e password. Se non funziona, chiama un amministratore. |
+| Non puoi accedere. | Controlla nome utente e password. Se non ricordi la password, premi **Password dimenticata?**. Se non funziona, chiama un amministratore. |
 | Non puoi cambiare una consegna. | La consegna è chiusa. Chiama un amministratore. |
 | Un saldo non è corretto. | Apri i **Movimenti** del gassista. Trova la consegna sbagliata. Chiama un amministratore. |
 | Il gassista non è nell'elenco. | Chiama un amministratore. |
