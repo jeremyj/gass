@@ -22,7 +22,7 @@ Funzioni degli amministratori: [Manuale degli amministratori](MANUALE_AMMINISTRA
 
 ## Accesso
 
-Video: [Primo accesso e nuova password, 0:53](https://gass.x86.it/comefunziona#primo-accesso).
+Video: [Primo accesso e nuova password, 1:00](https://gass.x86.it/comefunziona#primo-accesso).
 
 1. Apri https://gass.x86.it.
 2. Premi **Accedi**.
@@ -32,7 +32,7 @@ Video: [Primo accesso e nuova password, 0:53](https://gass.x86.it/comefunziona#p
 
 Per cambiare la password, vai su https://auth.x86.it, nelle impostazioni del tuo utente.
 
-Se non ricordi la password, premi **Password dimenticata?** sotto **Accedi**. Il link per recuperare la password c'è anche nella pagina di Authentik, sotto il campo del nome utente. Scrivi il nome utente o l'email. Authentik invia un link per una password nuova all'email del tuo utente. Se l'email non arriva, chiama un amministratore: la tua email in Authentik può essere sbagliata.
+Se non ricordi la password, premi **Password dimenticata?** sotto **Accedi**. Nella pagina di Authentik lo stesso link si chiama **Hai dimenticato il nome utente o la password?** ed è sotto il pulsante **Accedi**. Scrivi il nome utente o l'email. Authentik invia un link per una password nuova all'email del tuo utente. Se l'email non arriva, chiama un amministratore: la tua email in Authentik può essere sbagliata.
 
 GASS funziona su telefono e su computer. Sul telefono le pagine sono nella barra in basso. Sul computer le pagine sono nel menu in alto.
 
