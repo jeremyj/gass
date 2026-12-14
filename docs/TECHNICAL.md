@@ -409,23 +409,19 @@ if diff < 0: debito_lasciato = abs(diff)
 ```
 These fields are always disabled to prevent manual editing and ensure data integrity.
 
-**Compensation Fields Architecture**: The `usa_credito` and `debito_saldato` fields are **always disabled and always visible** regardless of participant's existing balance. They are system-managed only with no manual override capability:
-- Fields appear in every transaction form (disabled state)
-- System automatically populates values when compensation is applicable
-- Values update in real-time as user enters transaction details
-- Transparency: users can always see when and how compensation is applied
+**Compensation Fields Architecture**: `usa_credito`, `debito_saldato`, `credito_lasciato` and `debito_lasciato` are computed by the card on every input change and submitted from hidden inputs; nobody types them. The card shows a "ricevuta" instead: **Prima di oggi** (saldo before), **Oggi** (`importo − conto`: "lascia credito X €", "lascia debito X €" or "salda tutto") and **Dopo oggi** (saldo + importo − conto). "Lascia credito/debito" on the card always means today's effect, never the stored column (`debito_lasciato` holds the remaining total on a partial payoff).
 
 **Bidirectional Auto-Compensation**: The system automatically offsets credits and debts in both directions:
 
 1. **Creating credit while participant has debt**:
    - Example: Participant has 7€ debt, conto_produttore=15€, importo_saldato=22€
-   - Result: the participant form shows the note "Debito saldato per intero"
+   - Result: the card shows Prima di oggi −7 € debito, Oggi lascia credito 7 €, Dopo oggi in pari
    - If credit >= debt: Full debt settlement
    - If credit < debt: Partial debt settlement with available credit
 
 2. **Creating debt while participant has credit**:
    - Example: Participant has 10€ credit, conto_produttore=18€, importo_saldato=5€
-   - Result: the form shows the note "Credito usato per intero" and the result box "Lascia debito 3 €"
+   - Result: the card shows Prima di oggi +10 € credito, Oggi lascia debito 13 €, Dopo oggi −3 € debito
    - If credit >= debt: Full debt offset
    - If credit < debt: Partial debt reduction
 

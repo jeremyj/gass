@@ -30,9 +30,9 @@ In cima lo stato (*Consegna aperta* / *Consegna chiusa*) con **Elimina consegna*
 1. Nella sezione **Chi ha ritirato** seleziona il **gassista** da **+ Aggiungi gassista** (per modificare un movimento già inserito, tocca la sua riga)
 2. Si apre il modulo a tutto schermo — inserisci:
    - **Conto produttore** (l'importo effettivo nel foglio Altobelli): se il foglio ce l'ha già, tocca il pulsante verde **Foglio Altobelli: X €**; se no, scrivi lo scontrino arrotondato ai 10 centesimi
-   - **Importo saldato** (quanto porta oggi); sotto, la riga **Prima di oggi** mostra il credito o il debito che aveva
+   - **Importo saldato** (quanto porta oggi)
    - se c'è, la **Quota teatro** (vedi sotto)
-3. Il sistema calcola automaticamente credito o debito residuo e lo mostra nel riquadro finale (*Lascia credito*, *Lascia debito* o *Esito: In pari*). Nell'elenco *Chi ha ritirato* ogni riga mostra conto, saldato e, quando c'è, *quota teatro* (debito saldato e credito usato sono nei Saldi dal computer); a consegna chiusa una riga apre la scheda in sola lettura; chi ha pagato solo la quota ha una riga *solo teatro*
+3. Sotto i campi, il riquadro mostra **Prima di oggi** (credito o debito che aveva), **Oggi** (*lascia credito*, *lascia debito* o *salda tutto*: l'effetto del conto di oggi) e **Dopo oggi** (credito o debito che gli resta). Nell'elenco *Chi ha ritirato* ogni riga mostra conto, saldato e, quando c'è, *quota teatro* (debito saldato e credito usato sono nei Saldi dal computer); a consegna chiusa una riga apre la scheda in sola lettura; chi ha pagato solo la quota ha una riga *solo teatro*
 4. Clicca **Salva movimento**
 
 > Se il gassista ha debiti/crediti pregressi, vengono compensati automaticamente.

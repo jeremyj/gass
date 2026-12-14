@@ -38,7 +38,7 @@ Sotto, il riquadro **Quaderno** (foto della pagina dei conti scritti a mano), le
 1. Nella sezione **Chi ha ritirato** seleziona il **gassista** da **+ Aggiungi gassista** (per modificare un movimento già inserito, clicca la sua riga nella tabella)
 2. Sotto la tabella si apre il modulo: inserisci il **Conto produttore** (l'importo effettivo nel foglio Altobelli: se il foglio ce l'ha già, clicca il pulsante verde **Foglio Altobelli: X €**; se no, scrivi lo scontrino arrotondato ai 10 centesimi)
 3. Inserisci l'**Importo saldato** (quanto porta oggi) e, se c'è, la **Quota teatro** (vedi sotto)
-4. Il sistema calcola automaticamente eventuali **Lascia credito** o **Lascia debito** e lo mostra nel riquadro finale
+4. Sotto i campi, il riquadro mostra **Prima di oggi**, **Oggi** (*lascia credito*, *lascia debito* o *salda tutto*: l'effetto del conto di oggi) e **Dopo oggi** (credito o debito che gli resta)
 5. Clicca **Salva movimento**
 
 La tabella ha le colonne Gassista, Conto produttore, Importo saldato, Lascia credito, Lascia debito, Usa credito, Salda debito, Quota teatro, Note e la riga **Totale**; gli zeri sono mostrati come "–".

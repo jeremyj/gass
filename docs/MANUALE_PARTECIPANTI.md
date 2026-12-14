@@ -70,7 +70,10 @@ Video: [Registrare un pagamento, 0:32](https://gass.x86.it/comefunziona#pagament
    - Se il foglio Altobelli ha l'importo effettivo, sopra il campo c'è il bottone verde **Foglio Altobelli: X €**. Premi il bottone per scrivere l'importo nel campo. Quando il conto è uguale, GASS mostra **Uguale al foglio Altobelli**.
    - Se il foglio non ha l'importo, il campo vuoto mostra **arrotonda: ,01-,05 → ,00 · ,06-,09 → ,10**: scrivi il totale dello scontrino arrotondato ai 10 centesimi, come Altobelli. Per esempio, 20,82 diventa 20,80, 21,05 diventa 21,00 e 21,08 diventa 21,10.
 4. Scrivi l'**Importo saldato**.
-5. Controlla la riga **Prima di oggi** (credito, debito o in pari) e l'esito: credito, debito o **In pari**.
+5. Controlla il riquadro sotto i due campi:
+   - **Prima di oggi**: il credito o il debito prima della consegna.
+   - **Oggi**: **lascia credito** (il gassista salda più del conto), **lascia debito** (salda meno del conto) o **salda tutto** (salda il conto esatto).
+   - **Dopo oggi**: il credito o il debito dopo la consegna.
 6. Premi **Salva movimento**.
 7. Ripeti i passi da 1 a 6 per ogni gassista.
 

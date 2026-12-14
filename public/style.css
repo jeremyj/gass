@@ -514,14 +514,17 @@ b.th { color: var(--teatro); }
 .computed label { font-weight: 500; font-size: 18px; color: inherit; }
 .computed span { font-weight: 700; white-space: nowrap; }
 .computed input { width: 7ch; padding: 0; border: 0; background: none; text-align: right; font-weight: 700; opacity: 1; color: inherit; }
-.passi { padding-left: 14px; border-left: 3px solid var(--s-acc); color: var(--salvia); }
-.passo-note { font-size: 18px; font-style: italic; }
-.passo-note:empty { display: none; }
-.risult { padding: 10px 16px; border-radius: 10px; background: var(--calce); font-size: 18px; }
-.risult.is-cr { background: var(--credito-t); }
-.risult.is-db { background: var(--debito-t); }
-.risult .computed input, .risult .computed span { font-family: var(--serif); font-size: 22px; }
-.risult .cr .computed, .risult .db .computed { font-weight: 700; }
+/* ricevuta: Prima di oggi / Oggi / Dopo oggi (syncDebitoCreditoVisibility in consegna-common.js) */
+.ricevuta { padding: 4px 16px; border-radius: 10px; background: var(--calce); font-size: 18px; overflow: hidden; }
+.ricevuta p { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0; padding: 7px 0; }
+.ricevuta p[hidden] { display: none; }
+.ricevuta p > span { color: var(--salvia); white-space: nowrap; }
+.ricevuta output { font-weight: 700; white-space: nowrap; }
+.ricevuta .ric-dopo { margin: 4px -16px -4px; padding: 10px 16px; border-top: 2px solid var(--riga); }
+.ricevuta .ric-dopo > span { color: inherit; font-weight: 700; }
+.ricevuta .ric-dopo output { font-family: var(--serif); font-size: 24px; }
+.ricevuta.is-cr .ric-dopo { background: var(--credito-t); }
+.ricevuta.is-db .ric-dopo { background: var(--debito-t); }
 .fld-note input { margin-top: 2px; }
 .entry-actions { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
 
@@ -672,9 +675,6 @@ body:has(.giornata-sheet.aperto) { overflow: hidden; }
 .giornata-sheet .entry-name { font-size: 24px; }
 .giornata-sheet .conto { border-radius: 10px; border: 1px solid var(--riga); margin: 0; }
 .giornata-sheet .quaderno-box { margin: 0; }
-.prima-oggi { display: flex; justify-content: space-between; gap: 10px; margin: 0; padding: 8px 12px; border-radius: 8px; background: var(--calce); color: var(--salvia); font-size: 18px; }
-.prima-oggi.cr { background: var(--credito-t); color: var(--credito); }
-.prima-oggi.db { background: var(--debito-t); color: var(--debito); }
 
 /* ===== MOBILE (≤ 768px): the entry card becomes a full screen ===== */
 

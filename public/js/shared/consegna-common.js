@@ -439,10 +439,6 @@ function handleContoProduttoreInput(id, saldo) {
   const debitoSaldatoValue = debitoSaldato ? parseAmount(debitoSaldato.value) : 0;
 
   if (importoSaldatoValue === 0 && usaCreditoValue === 0 && debitoSaldatoValue === 0 && contoProduttoreValue === 0) {
-    const remainingCreditEl = document.getElementById(`remainingCredit_${id}`);
-    if (remainingCreditEl) remainingCreditEl.textContent = '';
-    const remainingDebtEl = document.getElementById(`remainingDebt_${id}`);
-    if (remainingDebtEl) remainingDebtEl.textContent = '';
     syncDebitoCreditoVisibility(id);
     return;
   }
@@ -454,7 +450,7 @@ function handleContoProduttoreInput(id, saldo) {
 
   let diff = Math.round((importoSaldatoValue - contoProduttoreValue) * 100) / 100;
 
-  // dataset.full marks a debt paid off / credit used up entirely (shown in the section title, not in the field)
+  // dataset.full marks a debt paid off / credit used up entirely (sent as saldaDebitoTotale)
   if (usaCredito) {
     usaCredito.value = '';
     usaCredito.dataset.full = '';
@@ -505,85 +501,46 @@ function handleContoProduttoreInput(id, saldo) {
     }
   }
 
-  // Update debt status display in section title
-  const remainingDebtEl = document.getElementById(`remainingDebt_${id}`);
-  if (remainingDebtEl) {
-    if (debitoSaldabileUsed > 0) {
-      // Remaining debt is shown in the debitoLasciato field; only show "saldato!" when fully paid
-      remainingDebtEl.textContent = remainingDebtCarryForward === 0 ? 'Debito saldato per intero' : '';
-    } else if (diff < 0 && debitoPreesistente > 0) {
-      remainingDebtEl.textContent = `Saldo dopo oggi: debito ${formatEuro(debitoPreesistente + Math.abs(diff))}`;
-    } else {
-      remainingDebtEl.textContent = '';
-    }
-  }
-
-  // Update new total credit display
-  const remainingCreditEl = document.getElementById(`remainingCredit_${id}`);
-  if (remainingCreditEl) {
-    if (creditoUsabileUsed > 0) {
-      const remaining = creditoPreesistente - creditoUsabileUsed;
-      remainingCreditEl.textContent = remaining > 0 ? `Saldo dopo oggi: credito ${formatEuro(remaining)}` : 'Credito usato per intero';
-    } else if (diff > 0 && creditoPreesistente > 0) {
-      remainingCreditEl.textContent = `Saldo dopo oggi: credito ${formatEuro(creditoPreesistente + diff)}`;
-    } else if (diff < 0 && creditoPreesistente > 0) {
-      const newCredit = Math.round((creditoPreesistente + diff) * 100) / 100;
-      if (newCredit > 0) {
-        remainingCreditEl.textContent = `Saldo dopo oggi: credito ${formatEuro(newCredit)}`;
-      } else if (newCredit === 0) {
-        remainingCreditEl.textContent = 'Credito usato per intero';
-      } else {
-        remainingCreditEl.textContent = `Saldo dopo oggi: debito ${formatEuro(-newCredit)}`;
-      }
-    } else {
-      remainingCreditEl.textContent = '';
-    }
-  }
-
   syncDebitoCreditoVisibility(id);
 }
 
-// The partial field shows only when part of the debt/credit is used; a full payoff shows in the title
-function syncPartialFieldVisibility(id, fieldId) {
-  const field = document.getElementById(`${fieldId}_${id}`);
-  const group = field && field.closest('.form-group');
-  if (!group) return;
-  const importo = document.getElementById(`importo_${id}`);
-  const hasImporto = importo && parseAmount(importo.value) > 0;
-  const partial = hasImporto && parseAmount(field.value) > 0 && field.dataset.full !== 'true';
-  group.style.display = partial ? '' : 'none';
+// The ricevuta box: saldo before today, what today's conto leaves, saldo after today.
+// "lascia credito/debito" is always today's effect (importo − conto), never a total
+function saldoTesto(v) {
+  if (v > 0) return { testo: `${formatSigned(v)} credito`, cls: 'cr' };
+  if (v < 0) return { testo: `${formatSigned(v)} debito`, cls: 'db' };
+  return { testo: 'in pari', cls: '' };
+}
+
+function ricevutaScheda(saldo, conto, importo) {
+  const prima = saldoTesto(saldo);
+  if (!(conto > 0) && !(importo > 0)) return { prima, oggi: null, dopo: null };
+  const delta = roundToCents(importo - conto);
+  const oggi = delta < 0 ? { testo: `lascia debito ${formatEuro(-delta)}`, cls: 'db' }
+    : delta > 0 ? { testo: `lascia credito ${formatEuro(delta)}`, cls: 'cr' }
+    : { testo: 'salda tutto', cls: '' };
+  return { prima, oggi, dopo: saldoTesto(roundToCents(saldo + delta)) };
 }
 
 function syncDebitoCreditoVisibility(id) {
-  syncPartialFieldVisibility(id, 'debitoSaldato');
-  syncPartialFieldVisibility(id, 'usaCredito');
-  syncResultVisibility(id);
-
-  // The steps box shows only when it has a partial line or a status note in it
-  const passi = document.getElementById(`passi_${id}`);
-  if (passi) {
-    const lines = [...passi.querySelectorAll('.computed')].some(el => el.style.display !== 'none');
-    const notes = [...passi.querySelectorAll('.passo-note')].some(el => el.textContent !== '');
-    passi.style.display = lines || notes ? '' : 'none';
-  }
-}
-
-// The result shows "Lascia credito" or "Lascia debito" only when set, "In pari" otherwise
-function syncResultVisibility(id) {
-  const shown = {};
-  ['credito', 'debito'].forEach(fieldId => {
-    const field = document.getElementById(`${fieldId}_${id}`);
-    shown[fieldId] = !!field && parseAmount(field.value) > 0;
-    const group = field && field.closest('.form-group');
-    if (group) group.style.display = shown[fieldId] ? '' : 'none';
-  });
-  const pari = document.getElementById(`pari_${id}`);
-  if (pari) pari.style.display = shown.credito || shown.debito ? 'none' : '';
-  const risult = document.getElementById(`risult_${id}`);
-  if (risult) {
-    risult.classList.toggle('is-cr', shown.credito);
-    risult.classList.toggle('is-db', shown.debito);
-  }
+  const box = document.getElementById(`ricevuta_${id}`);
+  if (!box) return;
+  const r = ricevutaScheda(
+    parseFloat(box.dataset.saldo) || 0,
+    parseAmount(document.getElementById(`contoProduttore_${id}`)?.value || '') || 0,
+    parseAmount(document.getElementById(`importo_${id}`)?.value || '') || 0
+  );
+  const set = (key, v) => {
+    document.getElementById(`ric${key}_${id}`).hidden = !v;
+    const out = document.getElementById(`ric${key}V_${id}`);
+    out.textContent = v ? v.testo : '';
+    out.className = v ? v.cls : '';
+  };
+  set('Prima', r.prima);
+  set('Oggi', r.oggi);
+  set('Dopo', r.dopo);
+  box.classList.toggle('is-cr', r.dopo?.cls === 'cr');
+  box.classList.toggle('is-db', r.dopo?.cls === 'db');
 }
 
 // ===== NUOVA CONSEGNA FLOW =====
@@ -673,12 +630,6 @@ function buildComputedLine(id, fieldId, label) {
       <span><input type="text" id="${fieldId}_${id}" disabled> €</span>
     </p>
   `;
-}
-
-function saldoPrimaText(saldo) {
-  if (saldo > 0) return `credito ${formatSigned(saldo)}`;
-  if (saldo < 0) return `debito ${formatSigned(saldo)}`;
-  return 'in pari';
 }
 
 function createHiddenInput(id, value) {
@@ -782,7 +733,7 @@ function populateExistingMovimento(id, saldo) {
     }
   }
 
-  // Whole credit used / whole debt paid: shown in the section title instead of the partial field
+  // Whole credit used / whole debt paid: flagged for the save as on a fresh entry
   const usaCreditoField = document.getElementById(`usaCredito_${id}`);
   if (usaCreditoField && movimento.usa_credito && saldo > 0 && Math.abs(movimento.usa_credito - saldo) < 0.01) {
     usaCreditoField.dataset.full = 'true';
@@ -797,7 +748,6 @@ function populateExistingMovimento(id, saldo) {
 }
 
 function buildParticipantCardHTML(id, nome, saldo, haCredito, haDebito, buttonsHtml) {
-  const saldoClass = saldo > 0 ? 'cr' : saldo < 0 ? 'db' : '';
   return `
     <div class="entry-head">
       <button type="button" class="entry-back" onclick="closeParticipant(${id})" aria-label="Indietro">
@@ -826,19 +776,17 @@ function buildParticipantCardHTML(id, nome, saldo, haCredito, haDebito, buttonsH
         </div>
       </div>
 
-      <p class="prima-oggi ${saldoClass}"><span>Prima di oggi</span><b>${saldoPrimaText(saldo)}</b></p>
-
-      <div class="passi" id="passi_${id}">
-        ${haCredito ? buildComputedLine(id, 'usaCredito', 'Credito usato') : ''}
-        ${haDebito ? buildComputedLine(id, 'debitoSaldato', 'Debito saldato') : ''}
-        ${haCredito ? `<p id="remainingCredit_${id}" class="passo-note"></p>` : ''}
-        ${haDebito ? `<p id="remainingDebt_${id}" class="passo-note"></p>` : ''}
+      <div class="ricevuta" id="ricevuta_${id}" data-saldo="${saldo}">
+        <p id="ricPrima_${id}"><span>Prima di oggi</span><output id="ricPrimaV_${id}"></output></p>
+        <p id="ricOggi_${id}" hidden><span>Oggi</span><output id="ricOggiV_${id}"></output></p>
+        <p id="ricDopo_${id}" class="ric-dopo" hidden><span>Dopo oggi</span><output id="ricDopoV_${id}"></output></p>
       </div>
 
-      <div class="risult" id="risult_${id}">
-        <div class="cr">${buildComputedLine(id, 'credito', 'Lascia credito')}</div>
-        <div class="db">${buildComputedLine(id, 'debito', 'Lascia debito')}</div>
-        <p id="pari_${id}" class="form-group computed"><label>Esito</label><span>In pari</span></p>
+      <div hidden>
+        ${haCredito ? buildComputedLine(id, 'usaCredito', 'Credito usato') : ''}
+        ${haDebito ? buildComputedLine(id, 'debitoSaldato', 'Debito saldato') : ''}
+        ${buildComputedLine(id, 'credito', 'Lascia credito')}
+        ${buildComputedLine(id, 'debito', 'Lascia debito')}
       </div>
 
       <div class="form-group fld fld-note">

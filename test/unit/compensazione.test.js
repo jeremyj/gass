@@ -41,6 +41,15 @@ function loadCard() {
   };
 }
 
+function loadRicevuta() {
+  const sandbox = { document: { getElementById: () => null, addEventListener() {}, querySelectorAll: () => [] }, window: {}, console };
+  vm.createContext(sandbox);
+  for (const f of ['utils.js', 'consegna-common.js']) {
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '../../public/js/shared', f), 'utf8'), sandbox);
+  }
+  return sandbox.ricevutaScheda;
+}
+
 const card = loadCard();
 
 describe('auto-compensation in the participant card', () => {
@@ -62,5 +71,46 @@ describe('auto-compensation in the participant card', () => {
 
   it('leaves the whole conto as debt for someone without credit', () => {
     expect(card(-10, '32,50', '')).toMatchObject({ usaCredito: '', debito: '32,50' });
+  });
+});
+
+describe('ricevuta of the participant card', () => {
+  const ricevuta = loadRicevuta();
+
+  it('shows only the saldo before today while nothing is typed', () => {
+    expect(ricevuta(-46.4, 0, 0)).toMatchObject({ prima: { testo: '−46,40 € debito', cls: 'db' }, oggi: null, dopo: null });
+  });
+
+  it('debt grows: lascia debito is what today adds', () => {
+    expect(ricevuta(-46.4, 30, 10)).toMatchObject({
+      oggi: { testo: 'lascia debito 20 €', cls: 'db' },
+      dopo: { testo: '−66,40 € debito', cls: 'db' },
+    });
+  });
+
+  it('debt shrinks: lascia credito is what today gives back', () => {
+    expect(ricevuta(-46.4, 30, 50)).toMatchObject({
+      oggi: { testo: 'lascia credito 20 €', cls: 'cr' },
+      dopo: { testo: '−26,40 € debito', cls: 'db' },
+    });
+  });
+
+  it('credit turns into debt', () => {
+    expect(ricevuta(2.95, 20, 10)).toMatchObject({
+      prima: { testo: '+2,95 € credito', cls: 'cr' },
+      oggi: { testo: 'lascia debito 10 €' },
+      dopo: { testo: '−7,05 € debito', cls: 'db' },
+    });
+  });
+
+  it('exact payment keeps the credit', () => {
+    expect(ricevuta(1.6, 20, 20)).toMatchObject({
+      oggi: { testo: 'salda tutto', cls: '' },
+      dopo: { testo: '+1,60 € credito', cls: 'cr' },
+    });
+  });
+
+  it('ends in pari without float drift', () => {
+    expect(ricevuta(-18.04, 20.1, 38.14)).toMatchObject({ dopo: { testo: 'in pari', cls: '' } });
   });
 });
