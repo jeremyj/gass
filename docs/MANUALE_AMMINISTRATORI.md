@@ -90,7 +90,7 @@ Non puoi cambiare lo username.
 
 ### Password dimenticata
 
-Un gassista che entra con Authentik e non ricorda la password preme **Password dimenticata?** nella pagina di accesso di GASS. Authentik invia il link per una password nuova all'email del suo utente in Authentik.
+Un gassista che entra con Authentik e non ricorda la password preme **Password dimenticata?** nella pagina di accesso di GASS, oppure il link di recupero nella pagina di accesso di Authentik. Authentik invia il link per una password nuova all'email del suo utente in Authentik.
 
 Il link arriva solo se l'email in Authentik è giusta. Se l'email non arriva, controlla l'email del gassista in Authentik (https://auth.x86.it, **Directory** → **Utenti**) e correggila. Un utente condiviso (per esempio una coppia) ha una sola email.
 
