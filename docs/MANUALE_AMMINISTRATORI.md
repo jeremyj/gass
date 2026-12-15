@@ -165,6 +165,19 @@ Usa un importo ridotto, per esempio, per un gassista che entra a metà semestre.
 
 La quota nuova vale per i gassisti con la quota piena. Le quote ridotte non cambiano. Un semestre nuovo comincia con la quota del semestre precedente.
 
+### Registrare un pagamento fuori da una consegna
+
+Usa questa procedura quando un gassista ha messo la quota nella cassa teatro e la quota non è in una consegna. Nelle consegne la quota si scrive nella scheda del gassista.
+
+1. In **Registra pagamento**, scrivi la **Data**.
+2. Scegli il **Gassista**.
+3. Scrivi l'**Importo**.
+4. Premi **Registra pagamento**.
+
+GASS segna la quota come pagata e aggiunge l'importo alla cassa teatro.
+
+**AVVERTENZA:** Non scrivere una quota come voce del registro cassa teatro. Una voce del registro non è collegata a un gassista e la quota resta da pagare.
+
 ### Registro cassa teatro
 
 Video: [Registro cassa teatro, 0:17](https://gass.x86.it/admin-video#cassa-teatro).
@@ -175,7 +188,7 @@ Il registro mostra le quote pagate e le voci scritte a mano.
 2. Scrivi la **Data**, l'**Importo** e la **Descrizione**.
 3. Premi **Aggiungi voce**.
 
-Per cancellare un pagamento sbagliato, premi **×** sulla riga del pagamento.
+Per cancellare un pagamento o una voce sbagliata, premi **×** sulla riga.
 
 ## Altobelli
 

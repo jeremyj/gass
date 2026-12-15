@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GASS Torpignattara - Teatro</title>
-    <link rel="stylesheet" href="style.css?v=103">
+    <link rel="stylesheet" href="style.css?v=104">
 </head>
 <body>
     <nav class="nav-menu">
@@ -46,6 +46,17 @@
             </table>
         </div>
         <p class="hint">In ogni casella: ✓ pagato, ✗ manca, – non dovuto. Clic su una casella per cambiare quanto deve (quota ridotta, 0 = non dovuto); clic sull'intestazione di un semestre per cambiarne la quota. Un pagamento copre i semestri dal più vecchio; quello che avanza va sui semestri successivi ed è nella colonna <b>anticipi</b>.</p>
+
+        <section class="teatro-section">
+            <h2>Registra pagamento</h2>
+            <p class="hint">Per una quota versata nella cassa teatro fuori da una consegna. Nelle consegne la quota si registra nella scheda del gassista.</p>
+            <form class="cassa-form pagamento-form" id="pagamento-form" data-bozza="teatro-pagamento" onsubmit="event.preventDefault(); addPagamento();">
+                <label>Data <input type="text" id="pagamento-data" placeholder="gg/mm/aaaa"></label>
+                <label>Gassista <select id="pagamento-persona"></select></label>
+                <label>Importo <input type="text" inputmode="decimal" id="pagamento-importo" placeholder="0" oninput="normalizeInputField(this)"></label>
+                <button type="submit" class="btn btn-go">Registra pagamento</button>
+            </form>
+        </section>
 
         <section class="teatro-section">
             <h2>Registro cassa teatro</h2>
@@ -92,6 +103,6 @@
     <script src="js/shared/api-client.js"></script>
     <script src="js/shared/auth.js?v=35"></script>
     <script src="js/shared/version.js"></script>
-    <script src="js/teatro-desktop.js?v=10"></script>
+    <script src="js/teatro-desktop.js?v=11"></script>
 </body>
 </html>

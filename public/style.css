@@ -482,6 +482,7 @@ b.th { color: var(--teatro); }
 .cassa-form label { display: flex; flex-direction: column; gap: 4px; font-size: 16px; color: var(--salvia); }
 .cassa-form input, .cassa-form select { height: 50px; }
 .cassa-form .btn { height: 50px; }
+.pagamento-form { grid-template-columns: 170px 1fr 120px auto; }
 .cassa-list { list-style: none; background: var(--carta); border: 1px solid var(--riga); border-radius: 10px; }
 .cassa-list li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 14px; border-bottom: 1px solid var(--riga); }
 .cassa-list li:last-child { border-bottom: 0; }

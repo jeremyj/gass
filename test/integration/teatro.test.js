@@ -51,8 +51,26 @@ describe('/api/teatro', () => {
     expect((await userAgent.post('/api/teatro/pagamenti').send({ userId: me, importo: 5, consegnaId: consegna })).status).toBe(403);
   });
 
-  it('refuses a payment outside a consegna or in a closed one', async () => {
+  it('records a payment outside a consegna on the date given, counted in the cassa teatro', async () => {
+    expect((await adminAgent.post('/api/teatro/pagamenti').send({ userId: me, importo: 15, data: '2026-09-30' })).status).toBe(200);
+    expect(db.prepare('SELECT data, consegna_id c, fonte FROM teatro_pagamenti').get()).toEqual({ data: '2026-09-30', c: null, fonte: null });
+    expect((await adminAgent.get('/api/teatro')).body.saldo).toBe(15);
+    expect((await userAgent.post('/api/teatro/pagamenti').send({ userId: me, importo: 15, data: '2026-09-30' })).status).toBe(403);
+  });
+
+  it('lets an admin delete a manual cassa teatro entry', async () => {
+    await adminAgent.post('/api/teatro/cassa').send({ data: '2026-09-30', importo: 15, descrizione: 'per sbaglio' });
+    const id = (await adminAgent.get('/api/teatro')).body.cassa[0].id;
+    expect((await userAgent.delete(`/api/teatro/cassa/${id}`)).status).toBe(403);
+    expect((await adminAgent.delete(`/api/teatro/cassa/${id}`)).status).toBe(200);
+    expect((await adminAgent.get('/api/teatro')).body.cassa).toHaveLength(0);
+    expect(db.prepare("SELECT COUNT(*) n FROM activity_logs WHERE event_type = 'teatro_modifica'").get().n).toBe(1);
+    expect((await adminAgent.delete(`/api/teatro/cassa/${id}`)).status).toBe(400);
+  });
+
+  it('refuses a payment with neither a consegna nor a date, or in a closed consegna', async () => {
     expect((await adminAgent.post('/api/teatro/pagamenti').send({ userId: me, importo: 15 })).status).toBe(400);
+    expect((await adminAgent.post('/api/teatro/pagamenti').send({ userId: me, importo: 15, data: '30/09/2026' })).status).toBe(400);
     const chiusa = createConsegna(db, { data: '2099-05-12', chiusa: 1 });
     expect((await adminAgent.post('/api/teatro/pagamenti').send({ userId: me, importo: 15, consegnaId: chiusa })).status).toBe(400);
     expect(db.prepare('SELECT COUNT(*) n FROM teatro_pagamenti').get().n).toBe(0);

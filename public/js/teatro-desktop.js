@@ -69,7 +69,7 @@ function renderCassa() {
   const voci = [...dati.cassa.map(c => ({ ...c, manual: true })), ...quote].sort((a, b) => b.data.localeCompare(a.data));
   document.getElementById('cassa-list').innerHTML = voci.length === 0
     ? '<li class="hint">Nessuna voce nella cassa teatro</li>'
-    : voci.map(v => `<li><span>${formatDateItalian(v.data)} · ${v.manual ? escapeHtml(v.descrizione)
+    : voci.map(v => `<li><span>${formatDateItalian(v.data)} · ${v.manual ? `${escapeHtml(v.descrizione)} <button type="button" class="link-btn danger" onclick="deleteCassa(${v.id})" title="Elimina questa voce">×</button>`
         : 'quote: ' + v.quote.map(p => `${escapeHtml(p.nome)} ${formatEuro(p.importo)} <button type="button" class="link-btn danger" onclick="deletePagamento(${p.id})" title="Elimina questo pagamento">×</button>`).join(', ')}</span>
         <b class="${v.importo < 0 ? 'db' : 'cr'}">${formatSigned(v.importo)}</b></li>`).join('');
 }
@@ -177,6 +177,58 @@ async function deletePagamento(id) {
   }
 }
 
+async function deleteCassa(id) {
+  const c = dati.cassa.find(x => x.id === id);
+  const ok = await confirmDialog({
+    title: 'Eliminare la voce?',
+    details: [[formatDateItalian(c.data), c.descrizione], ['Importo', formatSigned(c.importo)]],
+    confirmText: 'Elimina', danger: true
+  });
+  if (!ok) return;
+  try {
+    await API.delete(`/api/teatro/cassa/${id}`);
+    showStatus('Voce eliminata', 'success');
+    await loadTeatro();
+  } catch (error) {
+    showStatus('Voce non eliminata: ' + error.message, 'error');
+  }
+}
+
+// Gassisti in the payment menu: same order as the grid, disattivati left out
+function renderPersone() {
+  const sel = document.getElementById('pagamento-persona');
+  const scelto = sel.value;
+  sel.innerHTML = '<option value="">Scegli…</option>' + [...dati.persone]
+    .filter(p => p.stato !== 'disattivato')
+    .sort((a, b) => a.nome.localeCompare(b.nome, 'it'))
+    .map(p => `<option value="${p.id}">${escapeHtml(p.nome)}</option>`).join('');
+  sel.value = scelto;
+}
+
+async function addPagamento() {
+  const data = dateFieldValue('pagamento-data');
+  const sel = document.getElementById('pagamento-persona');
+  const userId = Number(sel.value);
+  const importo = parseAmount(document.getElementById('pagamento-importo').value);
+  if (!data || !userId || !(importo > 0)) return showStatus('Servono data, gassista e importo', 'error');
+  const ok = await confirmDialog({
+    title: 'Registrare il pagamento?',
+    details: [[sel.selectedOptions[0].textContent, formatEuro(importo)], ['Data', formatDateItalian(data)]],
+    confirmText: 'Registra'
+  });
+  if (!ok) return;
+  try {
+    await API.post('/api/teatro/pagamenti', { userId, importo, data });
+    sel.value = '';
+    document.getElementById('pagamento-importo').value = '';
+    bozzaCancella('teatro-pagamento');
+    showStatus('Pagamento registrato', 'success');
+    await loadTeatro();
+  } catch (error) {
+    showStatus('Pagamento non registrato: ' + error.message, 'error');
+  }
+}
+
 async function addCassa() {
   const data = dateFieldValue('cassa-data');
   const importo = parseAmount(document.getElementById('cassa-importo').value) * Number(document.getElementById('cassa-tipo').value);
@@ -205,6 +257,7 @@ async function loadTeatro() {
     dati = await API.get('/api/teatro');
     renderGrid();
     renderCassa();
+    renderPersone();
   } catch (error) {
     showStatus('Errore: ' + error.message, 'error');
   }
@@ -217,5 +270,11 @@ document.addEventListener('DOMContentLoaded', () => {
   bozzaRiprendi('teatro-cassa', document.getElementById('cassa-form'));
   const [g, m, a] = document.getElementById('cassa-data').value.split('/');
   if (a) setDateField('cassa-data', `${a}-${m}-${g}`);
-  loadTeatro();
+  initDateField('pagamento-data');
+  setDateField('pagamento-data', toLocalDateString());
+  loadTeatro().then(() => {
+    bozzaRiprendi('teatro-pagamento', document.getElementById('pagamento-form'));
+    const [g2, m2, a2] = document.getElementById('pagamento-data').value.split('/');
+    if (a2) setDateField('pagamento-data', `${a2}-${m2}-${g2}`);
+  });
 });

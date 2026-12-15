@@ -39,16 +39,23 @@ router.get('/consegna/:id', (req, res) => {
   res.json({ success: true, totale: T.quoteDellaConsegna(db, Number(req.params.id)) });
 });
 
-// Admin payment at a consegna: it must exist and be open, and gives the payment its date
+// Admin payment: inside an open consegna (dated on it), or with a date for a quota paid outside one
 router.post('/pagamenti', requireAdmin, (req, res) => {
-  const { userId, importo, consegnaId } = req.body || {};
-  const consegna = consegnaId && db.prepare('SELECT id, data, chiusa FROM consegne WHERE id = ?').get(consegnaId);
-  if (!consegna || consegna.chiusa) {
-    return res.status(400).json({ success: false, error: 'La quota teatro si registra dentro una consegna aperta' });
+  const { userId, importo, consegnaId, data } = req.body || {};
+  let pagamento;
+  if (consegnaId) {
+    const consegna = db.prepare('SELECT id, data, chiusa FROM consegne WHERE id = ?').get(consegnaId);
+    if (!consegna || consegna.chiusa) {
+      return res.status(400).json({ success: false, error: 'La quota teatro si registra dentro una consegna aperta' });
+    }
+    pagamento = { data: consegna.data, consegnaId: consegna.id };
+  } else if (/^\d{4}-\d{2}-\d{2}$/.test(String(data))) {
+    pagamento = { data, consegnaId: null };
+  } else {
+    return res.status(400).json({ success: false, error: 'Serve una consegna aperta o una data' });
   }
   T.ensureSemestre(db, toLocalDateString());
-  act(req, res, 'teatro_pagamento', audit =>
-    T.registraPagamento(db, { userId: Number(userId), importo, data: consegna.data, consegnaId: consegna.id }, audit));
+  act(req, res, 'teatro_pagamento', audit => T.registraPagamento(db, { userId: Number(userId), importo, ...pagamento }, audit));
 });
 
 router.get('/', requireAdmin, (req, res) => {
@@ -76,6 +83,10 @@ router.delete('/pagamenti/:id', requireAdmin, (req, res) => {
 
 router.post('/cassa', requireAdmin, (req, res) => {
   act(req, res, 'teatro_cassa', audit => T.addCassa(db, req.body || {}, audit));
+});
+
+router.delete('/cassa/:id', requireAdmin, (req, res) => {
+  act(req, res, 'teatro_modifica', () => T.deleteCassa(db, Number(req.params.id)));
 });
 
 module.exports = router;

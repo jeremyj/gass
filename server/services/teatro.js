@@ -132,6 +132,13 @@ function addCassa(db, { data, importo, descrizione }, audit) {
   return { changes: [`cassa teatro ${x > 0 ? '+' : ''}${round(x)} €: ${text}`] };
 }
 
+function deleteCassa(db, id) {
+  const c = db.prepare('SELECT * FROM teatro_cassa WHERE id = ?').get(id);
+  if (!c) return { error: 'Voce non trovata' };
+  db.prepare('DELETE FROM teatro_cassa WHERE id = ?').run(id);
+  return { changes: [`eliminata voce di cassa teatro ${c.importo > 0 ? '+' : ''}${c.importo} € del ${c.data}: ${c.descrizione}`] };
+}
+
 function saldoCassa(db) {
   const p = db.prepare('SELECT COALESCE(SUM(importo), 0) AS t FROM teatro_pagamenti WHERE fonte IS NULL').get().t;
   const c = db.prepare('SELECT COALESCE(SUM(importo), 0) AS t FROM teatro_cassa').get().t;
@@ -225,5 +232,5 @@ function riepilogo(db) {
 
 module.exports = {
   DEFAULT_QUOTA, ensureSemestre, syncDovutoCorrente, setQuota, setDovuto, statoTeatro, pagamentiCoperti, residui, registraPagamento, deletePagamento,
-  addCassa, saldoCassa, quoteDellaConsegna, quotePerPersona, setNota, riepilogo, importFoglio
+  addCassa, deleteCassa, saldoCassa, quoteDellaConsegna, quotePerPersona, setNota, riepilogo, importFoglio
 };
