@@ -167,6 +167,8 @@ La quota nuova vale per i gassisti con la quota piena. Le quote ridotte non camb
 
 ### Registrare un pagamento fuori da una consegna
 
+Video: [Registrare un pagamento, 0:40](https://gass.x86.it/admin-video#registra-pagamento).
+
 Usa questa procedura quando un gassista ha messo la quota nella cassa teatro e la quota non è in una consegna. Nelle consegne la quota si scrive nella scheda del gassista.
 
 1. In **Registra pagamento**, scrivi la **Data**.
