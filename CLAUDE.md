@@ -1,7 +1,7 @@
 ## Project Instructions
 
 - Always develop features and bug fixes for **both mobile AND desktop** versions
-- Always allow chrome-devtools MCP server commands
+- Always allow playwright MCP server commands
 
 ---
 
